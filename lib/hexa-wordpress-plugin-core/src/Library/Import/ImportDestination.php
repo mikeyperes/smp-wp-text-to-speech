@@ -16,6 +16,7 @@ final class ImportDestination {
         public readonly string $key,
         public readonly string $post_type,
         public readonly string $new_status,
-        public readonly Closure $map
+        public readonly Closure $map,
+        public readonly array $initial_meta = []
     ) {}
 }

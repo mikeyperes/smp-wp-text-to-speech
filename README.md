@@ -13,7 +13,7 @@
 
 ## Features
 
-- Disabling article audio removes Elementor shortcode widgets dedicated to the player, including their outer wrappers.
+- An Elementor widget dedicated to either player shortcode is omitted when it produces no output. This covers disabled audio and articles without a saved player.
 
 - Audio generation and upload confirmations describe the saved article audio field.
 

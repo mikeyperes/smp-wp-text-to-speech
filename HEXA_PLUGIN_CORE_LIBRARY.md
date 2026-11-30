@@ -36,10 +36,17 @@ Root namespace: Hexa\PluginCore\
 Source root: src/
 Version source: VERSION
 
-Current release: 3.51.2
+Current release: 3.67.6
 ```
 
 Do not rename these.
+
+## Content Import
+
+Use Hexa\PluginCore\Library\Import\ImportEngine with a registered content
+type and a source adapter. It handles durable source identity, field ownership,
+hourly scheduling and ActivityLog reporting. The host declares its mapping
+and publication policy. See [content import](docs/import.md).
 
 ## Folder And Namespace Map
 
@@ -1394,6 +1401,8 @@ write progress steps to a transient
 ```
 
 ## Shortcodes
+
+Call `ElementorShortcodeVisibility::omit_empty_widgets_for( [ $tag ] )` from the host to omit wrappers around standalone Elementor shortcode widgets that return empty output.
 
 Namespace:
 

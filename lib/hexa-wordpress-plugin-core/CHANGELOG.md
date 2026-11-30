@@ -1,3 +1,15 @@
+## 3.67.7 - 2026-11-29
+
+- Omit empty Elementor shortcode widgets for tags registered by their owning plugins.
+
+## 3.67.6 - 2026-11-29
+
+- Keep source IDs stable when addresses change, bind new and existing posts through one transactional WordPress metadata path, and log each failed or skipped item.
+
+## 3.67.5 - 2026-11-29
+
+- Add a reusable WordPress import engine and local and RSS adapters.
+
 ## 3.67.4 - 2026-11-26
 
 - Accept business records with missing or empty optional opening hours.

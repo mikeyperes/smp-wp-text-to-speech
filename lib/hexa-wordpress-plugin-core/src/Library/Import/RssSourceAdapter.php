@@ -12,17 +12,15 @@ final class RssSourceAdapter implements SourceAdapter {
     private const MAX_ITEMS = 1500;
     private const CONTENT_NAMESPACE = 'http://purl.org/rss/1.0/modules/content/';
 
-    /** Keeps the configured feed URL as the namespace across redirects and item edits. */
-    public function __construct( private readonly string $url ) {}
+    /** Retains the host's permanent source ID across feed URL changes. */
+    public function __construct(
+        private readonly string $source_id,
+        private readonly string $url
+    ) {}
 
-    /** Scopes GUIDs to the configured feed because independent feeds can reuse GUIDs. */
+    /** Returns the saved source ID so independent sources stay separate. */
     public function source_namespace(): string {
-        return 'rss:' . hash( 'sha256', $this->url );
-    }
-
-    /** RSS records need to be fetched and written by the importer. */
-    public function is_local(): bool {
-        return false;
+        return $this->source_id;
     }
 
     /** Fetches a complete bounded response before the importer makes any changes. */
@@ -58,7 +56,7 @@ final class RssSourceAdapter implements SourceAdapter {
         if ( ! function_exists( 'simplexml_load_string' ) ) {
             return new WP_Error( 'feed_parser_unavailable', 'The PHP SimpleXML extension is unavailable.' );
         }
-        if ( strlen( $body ) > self::MAX_BYTES || preg_match( '/<!DOCTYPE/i', $body ) ) {
+        if ( strlen( $body ) > self::MAX_BYTES || preg_match( '/<!DOCTYPE/i', str_replace( "\0", '', $body ) ) ) {
             return new WP_Error( 'feed_document_rejected', 'The feed exceeds the size limit or contains a document type declaration.' );
         }
 

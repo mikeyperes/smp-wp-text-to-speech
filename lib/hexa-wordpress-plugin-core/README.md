@@ -18,6 +18,11 @@
 
 ## Features
 
+### Content import
+
+- **Does:** Brings public RSS records into a registered WordPress content type, retaining the permanent source identity and the editor’s field changes.
+- **Use:** Configure an ImportDestination, select a SourceAdapter, and run ImportEngine on a host schedule or manual action. See [content import](docs/import.md).
+
 - Existing post-type settings and rewrite signatures can stay in a feature plugin when a shared provider takes over registration.
 
 ### Press-release syndication
@@ -140,6 +145,11 @@
 - **Does:** lists a plugin's shortcodes in admin with description, live output, examples with every parameter and a test run.
 - **Use:** `ShortcodeRegistry::add()` with `ShortcodeDefinition`; `( new ShortcodeDisplayRenderer() )->render( $rows, [ title, description ] )` or `ShortcodeCatalogRenderer`; `ShortcodeTester::prepare()` returns `ShortcodeTestResult`.
 - **Code:** `src/ShortcodeRegistry/` (docs: `docs/shortcodes.md`)
+
+### Empty Elementor shortcode widgets
+- **Does:** omits the widget wrapper when a standalone, opted-in shortcode produces no output.
+- **Use:** `ElementorShortcodeVisibility::omit_empty_widgets_for( [ $tag ] )`.
+- **Code:** `src/ShortcodeRegistry/ElementorShortcodeVisibility.php` ([shortcodes](docs/shortcodes.md)).
 
 ### Shortcode breakdown
 - **Does:** explains one shortcode on a settings screen: the shortcode with a copy button, what it does, any alias tags, every attribute with its default, a plain explanation and its choices, and copyable examples.

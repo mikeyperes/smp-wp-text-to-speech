@@ -26,6 +26,10 @@ It does not force every plugin to use the same shortcode tags. The host plugin p
 - `ShortcodeTestResult`: normalized test result.
 - `ShortcodeTester`: runs one shortcode test at a time.
 
+## Empty Elementor shortcode widgets
+
+A host can register its shortcode tags with `ElementorShortcodeVisibility::omit_empty_widgets_for( [ $tag ] )`. Core omits the frontend widget only when it contains one registered shortcode and the rendered output is empty. Widgets with mixed content and Elementor edit or preview mode keep their usual output.
+
 ## Required Metadata For Each Shortcode
 
 Every shortcode definition should include:
