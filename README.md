@@ -13,6 +13,8 @@
 
 ## Features
 
+- Disabling article audio removes Elementor shortcode widgets dedicated to the player, including their outer wrappers.
+
 - Audio generation and upload confirmations describe the saved article audio field.
 
 - The article audio picker reads and saves attachments through Core fields. Stored Media Library attachments, configured field names and the public audio player are preserved.

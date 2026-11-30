@@ -1,3 +1,26 @@
+## 3.67.4 - 2026-11-26
+
+- Accept business records with missing or empty optional opening hours.
+
+## 3.67.3 - 2026-11-26
+
+- Add default-off Local Business schema and reusable native fields, including LocalBusiness subtypes, optional price ranges and opening hours on mapped pages.
+- Let a Core relationship field explicitly include all page choices without changing the normal field limit.
+
+## 3.67.2 - 2026-11-21
+
+- Restore the legacy WordPress REST field property for Core-managed groups with REST exposure enabled.
+
+## 3.67.1 - 2026-11-21
+
+- Preserve existing post-type controls and rewrite signatures during an external ownership transfer.
+
+## 3.67.0 - 2026-11-21
+
+- Share the existing PR Wire syndication feed, deletion manifest and author profile contracts.
+## 3.66.3 - 2026-11-21
+
+- Remove the three temporary AJAX compatibility methods once all active plugin callers have migrated.
 ## 3.64.0 - 2026-11-18
 
 - Run Hexa field registration, storage, formatting, row loops and editors in Core with or without ACF installed. Preserve existing values, field keys and storage names.

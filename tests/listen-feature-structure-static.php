@@ -42,7 +42,9 @@ $checks = [
     'The switch defaults on and is saved from the Features tab.' => str_contains( $settings, '"article_audio_enabled" => 1,' )
         && str_contains( $settings, '$clean["article_audio_enabled"] = array_key_exists( "article_audio_enabled", $incoming )' )
         && str_contains( $features, 'CoreUi::toggle( "hexa_tts[article_audio_enabled]"' ) && str_contains( $features, '"title" => "Listen to this article"' ),
-    'Off: no automatic player, assets or content filters.' => (bool) preg_match( '/add_shortcode\( "smp_tts_player".*?if \( ! Plugin::article_audio_enabled\(\) \) \{\s+return;\s+\}\s+add_action\( "wp_enqueue_scripts"/s', $player ),
+    'Both player aliases are registered before checking whether article audio is enabled.' => str_contains( $player, 'private const SHORTCODES = [ "hexa_tts_player", "smp_tts_player" ];' )
+        && (bool) preg_match( '/add_shortcode\( \$shortcode.*?if \( ! Plugin::article_audio_enabled\(\) \)/s', $player ),
+    'Off: only the Elementor widget policy is registered before returning.' => (bool) preg_match( '/if \( ! Plugin::article_audio_enabled\(\) \) \{\s+add_filter\( "elementor\/frontend\/widget\/should_render"[^;]+;\s+return;\s+\}\s+add_action\( "wp_enqueue_scripts"/s', $player ),
     'Off: shortcodes print nothing.' => (bool) preg_match( '/function render_player_shortcode\( \$atts = \[\] \) \{\s+if \( ! self::article_audio_enabled\(\) \) \{\s+return "";/', $player_code ),
     'Off: no audio schema.' => str_contains( $schema, 'if ( ! Plugin::article_audio_enabled() ) {' ) && str_contains( $schema_code, '! self::article_audio_enabled()' ),
     'Off: no editor box, and the audio field is hidden.' => str_contains( $editor, '\\Hexa\\PluginCore\\Fields\\Hooks::on( "prepare_field/name=" . Plugin::audio_field_name(), "__return_false" );' ),

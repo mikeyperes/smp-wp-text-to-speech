@@ -18,6 +18,22 @@
 
 ## Features
 
+- Existing post-type settings and rewrite signatures can stay in a feature plugin when a shared provider takes over registration.
+
+### Press-release syndication
+
+- **Use:** Publish and read existing PR Wire feeds, deletion manifests and author profiles with shared formats. See [the wire contract](docs/press-release-syndication.md).
+
+### Existing AJAX guards
+
+- **Use:** Run a handler’s capability and nonce guards through Core while retaining the action’s existing check order and failure response.
+- **Code:** `WpAdminAjax\AjaxGuard::require_access()` and the existing capability and nonce helpers.
+
+### Legacy snippet activation
+
+- **Use:** Run saved snippet callbacks in host-defined order, keep the existing debug format, and render existing switches with their established markup.
+- **Docs:** [Legacy snippet compatibility](docs/legacy-snippet-compatibility.md)
+
 ### Press-release profile client
 - **Does:** validates and reads public author identities, person-profile search, exact person identity, and paginated releases by author or person from a configured HTTPS source. Redirects are disabled; safe HTTP transport rejects private network targets.
 - **Use:** `PressReleaseProfiles\PressReleaseProfilesClient`: `author()`, `find_author()`, `author_releases()`, `search_people()`, `person()`, `releases()`. Each takes the source origin first and returns a success/data or failure/code/message envelope.
@@ -144,7 +160,7 @@
 - **Code:** `src/SnippetRegistry/` (docs: `docs/snippet-registry.md`)
 
 ### Fields (no ACF needed)
-- **Does:** Hexa WP Core registers, reads, formats and saves fields, row loops, options pages and editing forms. Existing field keys, option names and WordPress metadata stay in place. Core uses its own field hooks and editor controls whether or not another field plugin is active.
+- **Does:** Hexa WP Core registers, reads, formats and saves fields, row loops, options pages and editing forms. Editors support flexible-content rows, grouped and seamless clones, and map addresses and coordinates. Existing field keys, option names and WordPress metadata stay in place. Core uses its own field hooks and editor controls whether or not another field plugin is active. Groups with `show_in_rest` enabled appear in the existing WordPress REST `acf` property with the resource’s access checks.
 - **Use:** `FieldGroups::add( $group )`, `Field::get()`/`update()`/`have_rows()`/`the_row()`/`get_sub_field()`, `OptionsPages::add()`, `Form::render()`/`Form::field()`, `Hooks::on( 'include_fields', ... )` or `hexa_fields_on()` while plugins load; field `developer_instructions` and group `client_view` (`Audience`).
 - **Extend:** `hexa_fields/load_field_groups`, `hexa_fields/*` (ACF-named hooks), `hexa_core_fields_client_view`, ACF's location filters.
 - **Code:** `src/Fields/` (docs: `docs/fields.md`); `bin/migrate-to-fields.php` moves a plugin off ACF calls.
@@ -207,8 +223,13 @@
 - **Extend:** `hexa_plugin_core/plugin_bridge_owners`.
 - **Code:** `src/PluginProvisioning/` (docs: `docs/plugin-provisioning.md`)
 
+### Managed plugin updater setup
+
+- **Use:** Build updater settings from the plugin header, slug and AJAX prefix, with overrides for existing settings. The same package also migrates active legacy plugin basenames while preserving each plugin’s activation policy.
+- **Docs:** [Updater configuration and legacy basenames](docs/updater.md#managed-plugin-updaters)
+
 ### Plugin updater
-- **Does:** updates the plugin from GitHub inside WordPress's updater, and the Git Report panel: repo, branch, GitHub against installed version, update button, version downloads and a live log; keeps the plugin's active state across updates.
+- **Does:** updates the plugin from GitHub through WordPress or the Git Report panel and keeps its activation state. Both update paths refuse Git checkouts before downloading and direct administrators to Git. Ignored metadata is removed from the extracted update package.
 - **Use:** `$config = UpdaterConfig::from_plugin_file( __FILE__, [...] )`, `( new GitHubPluginUpdater( $config ) )->register()`, `( new UpdaterAjaxController( $config ) )->register()`, `( new UpdaterPanelRenderer( $config ) )->render()`; `bin/build-php74-release.sh` makes the PHP 7.4 release zip.
 - **Code:** `src/PluginUpdates/` (docs: `docs/updater.md`)
 
@@ -294,6 +315,11 @@
 - **Use:** `SchemaNodes::organization()`, `person()`, `person_profile()` (a complete Person from one plain record: names, birth, Country nationality, languages, education as alumniOf and hasCredential, occupations, awards, images, employers, sameAs, Knowledge Graph ID), `occupation()`, `educational_organization()`, `country()`, `quotation()`, `creative_work()`, `article()`, `web_page()` (including ImageGallery), `event()`, `exhibition_event()`, `award_text()` and the rest with `SchemaSources` and `SchemaIds`; `SchemaPage::register( $source, $callback )` to add nodes; `SchemaPage::merge_nodes()` and `document_for()` to merge and print nodes without touching the page; `RankMathSchemaControl::register()`; `SchemaGraph::standalone_nodes()`, `validation_issues()`; `SchemaDashboardRenderer::render()`.
 - **Extend:** `hexa_plugin_core_schema_graph`.
 - **Code:** `src/SchemaTools/` (docs: `docs/schema-tools.md`, `docs/schema-standalone-nodes.md`)
+
+### Local Business schema
+- **Does:** Builds LocalBusiness and its supported Schema.org subtypes with contact details, images, city-only or street addresses, service areas, coordinates, price range, opening hours and profile links.
+- **Use:** Register `LocalBusinessStructure::definition( $records_for_page, $sample )` through `SchemaStructures`. It ships off, accepts a host's WordPress page-to-record mapping, and contributes to the shared `SchemaPage` output. `LocalBusinessFields` supplies the corresponding repeatable editor definitions and converts stored field values. Empty or missing hours are omitted.
+- **Code:** `src/SchemaTools/LocalBusinessStructure.php`, `src/SchemaTools/SchemaNodes.php`, `src/FieldStructures/LocalBusinessFields.php`. See [Local Business structures](docs/schema-structures.md#local-business).
 
 ### Schema structures
 - **Does:** each plugin declares the schema structures it owns (which pages, which types, which modes); every structure ships on in its default mode, Core prints the enabled ones in the page's schema block, keeps each structure's mode, and gives every plugin the same Schema panel with live previews and validator links, plus `wp hexa schema`.
